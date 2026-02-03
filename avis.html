@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Destiny RP — Avis Staff</title>
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #f5f5f5;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(15,7,35,0.88), rgba(15,7,35,0.88)),
+    url("banniere.jpg") center / cover no-repeat fixed;
+}
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  padding: 80px 20px 60px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 36px;
+  background: rgba(76, 29, 149, 0.75);
+  display: inline-block;
+  padding: 18px 36px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.header p {
+  margin-top: 15px;
+  opacity: 0.85;
+}
+
+/* ===== CONTENEUR ===== */
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 40px 25px 80px;
+}
+
+/* ===== CARTE AVIS ===== */
+.card {
+  background: rgba(76, 29, 149, 0.82);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 35px;
+  margin-bottom: 35px;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+}
+
+.card h3 {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.section {
+  margin-top: 18px;
+}
+
+.section strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.section p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* ===== BADGE DECISION ===== */
+.badge {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.up {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+}
+
+.demote {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+/* ===== DATE ===== */
+.date {
+  margin-top: 15px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ===== AUCUN AVIS ===== */
+.empty {
+  text-align: center;
+  opacity: 0.7;
+  margin-top: 80px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>📂 Avis Staff — Destiny RP</h1>
+  <p>Consultation interne des évaluations staff</p>
+</div>
+
+<div class="container" id="liste"></div>
+
+<script>
+const liste = document.getElementById("liste");
+const avisList = JSON.parse(localStorage.getItem("avis_staff") || "[]");
+
+if (avisList.length === 0) {
+  liste.innerHTML = `
+    <div class="empty">
+      Aucun avis staff n’a encore été rédigé.
+    </div>
+  `;
+} else {
+  avisList.reverse().forEach(a => {
+    liste.innerHTML += `
+      <div class="card">
+        <h3>👤 ${a.staff} — ${a.role}</h3>
+
+        <div class="section">
+          <strong>📝 Avis global</strong>
+          <p>${a.avis}</p>
+        </div>
+
+        <div class="section">
+          <strong>🟢 Points positifs</strong>
+          <p>${a.positif}</p>
+        </div>
+
+        <div class="section">
+          <strong>🟠 À améliorer</strong>
+          <p>${a.ameliorer}</p>
+        </div>
+
+        <span class="badge ${a.decision === "UP" ? "up" : "demote"}">
+          ${a.decision}
+        </span>
+
+        <div class="date">
+          ${a.date}
+        </div>
+      </div>
+    `;
+  });
